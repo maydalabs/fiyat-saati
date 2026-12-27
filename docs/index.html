@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f6fa">
+<meta name="description" content="Bir fiyatın kaç dakikalık olduğunu nasıl anlarsın? Dört kurgusal senaryo ve hareketli bir saatle piyasa verilerindeki gecikmeyi keşfet.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; img-src 'self'; style-src 'self'; script-src 'self'; form-action 'none'">
+<title>Bu fiyat saat kaça ait? · Mehmet Emin Mayda</title>
+<link rel="icon" href="./mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./style.css">
+<script src="./model.js" defer></script>
+<script src="./app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#ornek">Örneğe geç</a>
+<header class="bar"><div class="wrap">
+ <a class="brand" href="./"><img src="./mark.svg" width="35" height="35" alt="">Fiyat Saati</a>
+ <nav><a href="#zaman">Gecikme nasıl işler?</a><a href="#karar">Ürün notu <span aria-hidden="true">↓</span></a></nav>
+</div></header>
+<main class="wrap">
+ <div class="intro">
+  <div><h1>Bu fiyat <em>saat kaça</em> ait?</h1>
+   <p>Bir hisse, iki ekran. Son işlemin saatini bilmek için gecikme uyarısı yeterli mi?</p></div>
+  <div class="credit">Bağımsız ürün çalışması <b>Mehmet Emin Mayda</b></div>
+ </div>
+ <noscript>Karşılaştırmayı denemek için JavaScript’i aç. Ürün kararlarını aşağıda okuyabilirsin.</noscript>
+ <section id="ornek" aria-label="Ekranları karşılaştır">
+  <div id="steps" class="steps" role="group" aria-label="Örnek seç"></div>
+  <div class="grid">
+   <div class="sheet">
+    <div class="instrument">
+     <div class="identity"><span class="wave" aria-hidden="true"><svg width="29" height="29" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.9" stroke-linecap="round"><path d="M4 20l8-10 4 5 5-6 7 9M5 25h21"/></svg></span>
+     <div><h2>Kıyı Enerji</h2><span>Kurgusal hisse</span></div></div>
+     <div class="clock"><span>Ekran saati</span><b id="now">12.30 UTC</b></div>
+    </div>
+    <div class="switch" role="group" aria-label="Görünüm seç">
+     <button id="variantA" aria-pressed="false"><i>A</i> Yalnızca uyarı</button>
+     <button id="variantB" aria-pressed="true"><i>B</i> Uyarı + işlem saati</button>
+    </div>
+    <div class="quotes" id="quotes"></div>
+    <div class="footnote"><span aria-hidden="true">i</span><span id="chartNote">Çizgiler son 24 işlemi gösterir. Yatay eksen işlem sırasıdır.</span></div>
+   </div>
+   <div class="quiz">
+    <div class="qtop"><span id="number">SORU 01 / 04</span><span class="progress" aria-hidden="true" id="progress"></span></div>
+    <div id="question" aria-live="polite"></div>
+    <div id="answers" role="group" aria-labelledby="qTitle"></div>
+    <div id="result" aria-live="polite"></div>
+   </div>
+  </div>
+  <div class="under"><span>Veriler ve ekranlar kurgusaldır. Tüm saatler UTC.</span><button id="reset"><span aria-hidden="true">↺</span> Baştan dene</button></div>
+ </section>
+ <section id="zaman" class="explain">
+  <div class="exintro">
+   <div class="eyebrow">ZAMAN ÇİZELGESİ</div>
+   <h2>Saati ilerlet.<br>Fiyat ne zaman değişiyor?</h2>
+   <p>Bu örnekte işlemler webde tam 15 dakika sonra görünüyor. Saat 12.30’da en geç 12.15’te yapılan bir işlemi görebilirsin. Arada yeni işlem yoksa ekrandaki fiyat aynı kalır.</p>
+   <p>Saati <b>12.35</b>’ten <b>12.36</b>’ya getir. Ekranda bir dakika geçerken son işlem saati neden 13 dakika ilerliyor?</p>
+  </div>
+  <div class="timecard">
+   <div class="readout"><div><span>Ekran saati</span><b id="screenTime"></b></div><div><span>Veri sınırı</span><b id="cutoff"></b></div><div><span>Son işlem</span><b id="last"></b></div></div>
+   <div class="axis" id="events" aria-label="Kurgusal işlemler"></div>
+   <div class="scrub"><button id="minus" aria-label="Bir dakika geri">−</button><input id="scrubber" aria-label="Ekran saati, UTC" type="range" min="30" max="50" value="30"><button id="plus" aria-label="Bir dakika ileri">+</button></div>
+   <div class="limits"><span>12.30</span><span>12.50 UTC</span></div>
+   <p id="summary" aria-live="polite"></p>
+  </div>
+ </section>
+ <section id="karar" class="decision">
+  <div class="eyebrow">ÜRÜN NOTU</div>
+  <h2>Gecikme ile fiyatın yaşı farklı şeyler.</h2>
+  <p class="lead">Midas’ın <a href="https://www.getmidas.com/canli-borsa/">Canlı Borsa sayfası</a> pay verilerinde en az 15 dakikalık gecikme olduğunu belirtiyor. Sayfayı 12.30’da açan biri, son işlemin 12.15’te gerçekleştiğini düşünebilir. Bunu nasıl sınardım?</p>
+  <div class="plan">
+   <article><span>01 / KAPSAM</span><h3>Tek bir hisseyle başla</h3><p>Uyarıyı korur, işlem saatini önce hisse detayında gösterirdim. Küçük ekranda takip listesini kalabalıklaştırmadan önce kullanıcıların bu bilgiyi nerede aradığını gözlemlerdim.</p></article>
+   <article><span>02 / VERİ</span><h3>Saatin kaynağını doğrula</h3><p>Veri ve uyum ekipleriyle zaman alanının son işlemi gösterdiğini ve gösterim iznini doğrulardım. Alan eksikse “İşlem saati bilinmiyor” derdim. Eski bir işlem tek başına veri akışının durduğunu göstermez.</p></article>
+   <article><span>03 / KARAR</span><h3>Doğru cevabın nedenini sor</h3><p>Önerilen testte her katılımcıya rastgele tek bir sürüm gösterirdim. Doğru yanıtı gerekçelendirenlerin oranını karşılaştırırdım. Saat yokken yanlış bir cevaptan emin olanların oranı artarsa tasarımı yaygınlaştırmazdım.</p></article>
+  </div>
+  <details><summary>Test planı ve geri alma koşulları</summary>
+   <p>Bu ekranda iki sürümü de deneyebilirsin. Gerçek bir deneyde ilk kez yatırım yapanlarla deneyimli kullanıcıları iki gruba dengeli dağıtır, örneklerin sırasını değiştirir ve açıklamaları en sona bırakırdım.</p>
+   <p>Her soru için önce yanıtı, ardından gerekçeyi ve güven düzeyini sorardım. Ana ölçüt, işlem sırasını veya bilginin eksik olduğunu doğru gerekçeyle açıklayabilenlerin oranı. Her iki gruba aynı soruları sorar, işlem saatinin gerçekten gösterilebildiği örnekleri ayrı incelerdim. Bilgi yetersizse bunu fark etmek de doğru bir sonuçtur.</p>
+   <p>Örneklem büyüklüğünü ve anlamlı sayılacak farkı pilot çalışmadan sonra, deneye başlamadan önce belirlerdim. Anlama oranı iyileşmezse kapsamı genişletmezdim. Veri ile fiyatın eşleşmediği tek bir örnekte bile yeni etiketi kaldırır, gecikme uyarısını korurdum.</p>
+  </details>
+  <aside><h3>Bu soruyu neden seçtim?</h3><p>Kurup editörlüğünü yürüttüğüm Satoshi Gazette’de de benzer bir ayrım var. Bir fonun <a href="https://satoshigazette.org/data/holdings">elindeki bitcoin miktarının ait olduğu tarih</a> ile bunu açıkladığı tarih farklı olabilir. <a href="https://satoshigazette.org/data/network/lightning">Lightning verilerinde</a> de gözlem anını ve veriyi ne zaman aldığımızı ayrı gösteriyoruz. Okurun bir sayıya güvenebilmesi için o sayının hangi ana ait olduğunu anlayabilmesi gerekiyor.</p></aside>
+ </section>
+</main>
+<footer><div class="wrap"><p><b>Mehmet Emin Mayda</b> · <a href="https://maydalabs.com/">MaydaLabs ↗</a></p><p>Midas’tan bağımsız, Codex desteğiyle hazırlanmış bir tasarım denemesi. Gerçek piyasa verisi kullanılmadı. Yanıtlar kaydedilmez. Kullanıcı testi yapılmadı.</p></div></footer>
+</body></html>
